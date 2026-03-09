@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Open Sans", system-ui, sans-serif;
+  color: #0f1f16;
+  background-color: #f9f5ec;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f9f5ec 0%, #f0f7ef 35%, #fdf8ee 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes floatLantern {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rotateMoon {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.05);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 24px 60px rgba(15, 31, 22, 0.16);
+}
+
+.dark .glass {
+  background: rgba(13, 30, 20, 0.6);
+  border-color: rgba(255, 215, 143, 0.2);
+}
+
+.section-title {
+  font-family: "Poppins", sans-serif;
+}
+
+.hero-pattern {
+  background-image: radial-gradient(circle at top left, rgba(16, 185, 129, 0.2), transparent 45%),
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.2), transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d6c4a5' stroke-width='0.6'%3E%3Cpath d='M60 0l60 60-60 60L0 60z'/%3E%3Cpath d='M60 20l40 40-40 40-40-40z'/%3E%3Cpath d='M60 40l20 20-20 20-20-20z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+.lantern {
+  animation: floatLantern 4s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease-out forwards;
+}
+
+.glow {
+  box-shadow: 0 18px 40px rgba(16, 185, 129, 0.35);
+}
+
+.moon-spin {
+  animation: rotateMoon 12s linear infinite;
+}
+
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, #0b1711 0%, #0f2319 45%, #0c1a13 100%);
+  color: #f5f0e6;
+}
+
+[data-theme="dark"] .hero-pattern {
+  background-image: radial-gradient(circle at top left, rgba(16, 185, 129, 0.25), transparent 40%),
+    radial-gradient(circle at top right, rgba(234, 179, 8, 0.3), transparent 42%),
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23344d3d' stroke-width='0.6'%3E%3Cpath d='M60 0l60 60-60 60L0 60z'/%3E%3Cpath d='M60 20l40 40-40 40-40-40z'/%3E%3Cpath d='M60 40l20 20-20 20-20-20z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
